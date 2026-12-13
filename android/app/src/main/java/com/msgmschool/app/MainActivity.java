@@ -1,4 +1,4 @@
-package com.rssschools.app;
+package com.msgmschool.app;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
@@ -13,6 +13,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
@@ -20,12 +21,24 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+
+import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.navigation.NavigationView;
 
 public class MainActivity extends AppCompatActivity {
 
-    private static final String APP_URL = "https://rss-black-gamma.vercel.app/dashboard";
+    public static final String BASE_URL = "https://erpms-t24f.vercel.app";
+    private static final String APP_URL = BASE_URL + "/dashboard";
 
+    private DrawerLayout drawerLayout;
+    private MaterialToolbar toolbar;
+    private NavigationView navigationView;
+    private BottomNavigationView bottomNav;
+    private LinearLayout splashOverlay;
     private WebView webView;
     private SwipeRefreshLayout swipeRefresh;
     private ProgressBar progressBar;
@@ -59,10 +72,17 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        drawerLayout = findViewById(R.id.drawerLayout);
+        toolbar = findViewById(R.id.toolbar);
+        navigationView = findViewById(R.id.navigationView);
+        bottomNav = findViewById(R.id.bottomNav);
+        splashOverlay = findViewById(R.id.splashOverlay);
         webView = findViewById(R.id.webView);
         swipeRefresh = findViewById(R.id.swipeRefresh);
         progressBar = findViewById(R.id.progressBar);
 
+        setupToolbarAndDrawer();
+        setupBottomNavigation();
         setupSwipeRefresh();
         setupWebView();
         setupBackNavigation();
@@ -71,6 +91,88 @@ public class MainActivity extends AppCompatActivity {
             webView.loadUrl(APP_URL);
         } else {
             webView.restoreState(savedInstanceState);
+            hideSplash();
+        }
+    }
+
+    private void setupToolbarAndDrawer() {
+        toolbar.setNavigationOnClickListener(v -> {
+            if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                drawerLayout.closeDrawer(GravityCompat.START);
+            } else {
+                drawerLayout.openDrawer(GravityCompat.START);
+            }
+        });
+
+        navigationView.setNavigationItemSelectedListener(item -> {
+            int id = item.getItemId();
+            drawerLayout.closeDrawer(GravityCompat.START);
+
+            if (id == R.id.drawer_dashboard) {
+                navigateTo("/dashboard");
+            } else if (id == R.id.drawer_courses) {
+                navigateTo("/dashboard/courses");
+            } else if (id == R.id.drawer_students) {
+                navigateTo("/dashboard/students");
+            } else if (id == R.id.drawer_attendance) {
+                navigateTo("/dashboard/attendance");
+            } else if (id == R.id.drawer_fees) {
+                navigateTo("/dashboard/fees");
+            } else if (id == R.id.drawer_payments) {
+                navigateTo("/dashboard/payments");
+            } else if (id == R.id.drawer_exams) {
+                navigateTo("/dashboard/exams");
+            } else if (id == R.id.drawer_notices) {
+                navigateTo("/dashboard/notices");
+            } else if (id == R.id.drawer_profile) {
+                navigateTo("/dashboard/profile");
+            } else if (id == R.id.drawer_login) {
+                navigateTo("/login");
+            } else if (id == R.id.drawer_signup) {
+                navigateTo("/school-signup");
+            } else if (id == R.id.drawer_refresh) {
+                webView.reload();
+            }
+            return true;
+        });
+    }
+
+    private void setupBottomNavigation() {
+        bottomNav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_home) {
+                navigateTo("/dashboard");
+                return true;
+            } else if (id == R.id.nav_students) {
+                navigateTo("/dashboard/students");
+                return true;
+            } else if (id == R.id.nav_fees) {
+                navigateTo("/dashboard/fees");
+                return true;
+            } else if (id == R.id.nav_attendance) {
+                navigateTo("/dashboard/attendance");
+                return true;
+            } else if (id == R.id.nav_notices) {
+                navigateTo("/dashboard/notices");
+                return true;
+            }
+            return false;
+        });
+    }
+
+    private void navigateTo(String path) {
+        if (webView != null) {
+            webView.loadUrl(BASE_URL + path);
+        }
+    }
+
+    private void hideSplash() {
+        if (splashOverlay != null && splashOverlay.getVisibility() == View.VISIBLE) {
+            splashOverlay.animate()
+                    .alpha(0f)
+                    .setDuration(250)
+                    .withEndAction(() -> splashOverlay.setVisibility(View.GONE))
+                    .start();
         }
     }
 
@@ -99,7 +201,7 @@ public class MainActivity extends AppCompatActivity {
             settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         }
 
-        String customUserAgent = settings.getUserAgentString() + " RSSPublicSchoolApp/1.0 (Android)";
+        String customUserAgent = settings.getUserAgentString() + " MaaSaraswatiGyanMandirApp/1.0 (Android)";
         settings.setUserAgentString(customUserAgent);
 
         webView.setWebViewClient(new WebViewClient() {
@@ -114,6 +216,7 @@ public class MainActivity extends AppCompatActivity {
                 super.onPageFinished(view, url);
                 progressBar.setVisibility(View.GONE);
                 swipeRefresh.setRefreshing(false);
+                hideSplash();
             }
 
             @Override
@@ -178,7 +281,9 @@ public class MainActivity extends AppCompatActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                if (webView.canGoBack()) {
+                if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                    drawerLayout.closeDrawer(GravityCompat.START);
+                } else if (webView.canGoBack()) {
                     webView.goBack();
                 } else {
                     finish();

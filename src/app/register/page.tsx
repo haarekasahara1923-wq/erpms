@@ -94,7 +94,7 @@ export default function RegisterPage() {
       <div style={{ width: '100%', maxWidth: '480px', position: 'relative' }}>
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <div style={{ width: '56px', height: '56px', background: 'linear-gradient(135deg, #8b5cf6, #6366f1)', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px', margin: '0 auto 14px', boxShadow: '0 8px 30px rgba(139,92,246,0.4)' }}>🏫</div>
+          <img src="/logo.png" alt="Maa Saraswati Gyan Mandir" style={{ width: '68px', height: '68px', objectFit: 'contain', margin: '0 auto 12px', display: 'block', filter: 'drop-shadow(0 8px 24px rgba(139,92,246,0.35))' }} />
           <h1 style={{ fontSize: '22px', fontWeight: '900', color: 'white' }}>Maa Saraswati Gyan Mandir</h1>
           <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '13px', marginTop: '4px' }}>School Management Portal — Account Create Karein</p>
         </div>

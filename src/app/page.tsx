@@ -60,7 +60,7 @@ export default function LandingPage() {
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '42px', height: '42px', background: 'linear-gradient(135deg, #8b5cf6, #6366f1)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', boxShadow: '0 4px 16px rgba(139,92,246,0.35)' }}>🏫</div>
+          <img src="/logo.png" alt="Maa Saraswati Gyan Mandir" style={{ width: '44px', height: '44px', objectFit: 'contain', filter: 'drop-shadow(0 4px 12px rgba(139,92,246,0.35))' }} />
           <div>
             <div style={{ fontSize: '16px', fontWeight: '900', color: 'white', letterSpacing: '-0.5px', lineHeight: 1.2 }}>Maa Saraswati Gyan Mandir</div>
             <div style={{ fontSize: '9px', color: 'rgba(255,255,255,0.35)', letterSpacing: '1.5px', fontWeight: '600', textTransform: 'uppercase' }}>School Management System</div>
@@ -139,7 +139,7 @@ export default function LandingPage() {
         <div className="hero-glow" style={{ flex: '1', minWidth: '300px', position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'center' }}>
           <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(139,92,246,0.2)', borderRadius: '20px', padding: '28px', backdropFilter: 'blur(12px)', boxShadow: '0 32px 80px rgba(0,0,0,0.5)', maxWidth: '420px', width: '100%' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
-              <div style={{ width: '36px', height: '36px', background: 'linear-gradient(135deg, #8b5cf6, #6366f1)', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px' }}>🏫</div>
+              <img src="/logo.png" alt="Maa Saraswati Gyan Mandir" style={{ width: '38px', height: '38px', objectFit: 'contain' }} />
               <div>
                 <div style={{ fontSize: '13px', fontWeight: '700' }}>Maa Saraswati Gyan Mandir</div>
                 <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.35)' }}>Admin Dashboard • Live</div>
@@ -251,7 +251,7 @@ export default function LandingPage() {
       {/* Footer */}
       <footer style={{ background: 'rgba(139,92,246,0.04)', borderTop: '1px solid rgba(139,92,246,0.12)', padding: '40px 32px', textAlign: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', marginBottom: '16px' }}>
-          <div style={{ width: '40px', height: '40px', background: 'linear-gradient(135deg, #8b5cf6, #6366f1)', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px' }}>🏫</div>
+          <img src="/logo.png" alt="Maa Saraswati Gyan Mandir" style={{ width: '42px', height: '42px', objectFit: 'contain' }} />
           <div style={{ textAlign: 'left' }}>
             <div style={{ fontWeight: '900', fontSize: '17px', letterSpacing: '-0.5px' }}>Maa Saraswati Gyan Mandir</div>
             <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.35)' }}>School Management System</div>
